@@ -4,6 +4,10 @@ All notable changes to Voice Strip are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Changed
+
+- Noise removal and voice detection use tract 0.23.11.
+
 ## [0.7.6] - 2026-11-09
 
 ### Added
