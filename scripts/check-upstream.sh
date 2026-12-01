@@ -10,7 +10,7 @@ set -euo pipefail
 
 # Upstream DeepFilterNet state last reviewed: latest release and main commit.
 REVIEWED_DFN_RELEASE=v0.5.6
-REVIEWED_DFN_MAIN=d375b2d8309e0935d165700c91da9de862a99c31
+REVIEWED_DFN_MAIN=7b14b895fe7fc42cab72b4a4c1e49c982bd6404b
 
 cd "$(dirname "$0")/.."
 api() { curl -fsSL -A "voice-strip-upstream-check" "$@"; }
