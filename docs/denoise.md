@@ -6,12 +6,12 @@ Stage 2 of the chain removes background noise with DeepFilterNet3 and then appli
 
 | Item | Origin | License |
 |---|---|---|
-| `deep_filter` crate (library `df`) | git dependency on the fork [paolomainardi/DeepFilterNet](https://github.com/paolomainardi/DeepFilterNet), branch `voice-strip`, commit `0feb1e9382284a90e916d3ff4b0bd3acecda5b51` | MIT or Apache-2.0 |
-| DeepFilterNet3 low-latency ONNX model, `DeepFilterNet3_ll_onnx.tar.gz` (34.7 MB) | same commit, `models/`, SHA-256 `5998e58e8ba0e09bb76986ef97b84afa065a571ef282d4a1222f341e3251cf3a` | MIT or Apache-2.0 |
+| `deep_filter` crate (library `df`) | git dependency on the fork [paolomainardi/DeepFilterNet](https://github.com/paolomainardi/DeepFilterNet), branch `voice-strip`, commit `1763e0d909280e041a86d1ac8986b6d3e99aa8b1` | MIT or Apache-2.0 |
+| DeepFilterNet3 low-latency ONNX model, `DeepFilterNet3_ll_onnx.tar.gz` (34.7 MB) | upstream v0.5.6, `models/`, SHA-256 `5998e58e8ba0e09bb76986ef97b84afa065a571ef282d4a1222f341e3251cf3a` | MIT or Apache-2.0 |
 
 Neither is in the repository. The newest `deep_filter` on crates.io (0.2.5, 2022) predates the realtime tract engine, so the crate comes from git at a pinned commit. Cargo does not apply our lints to it.
 
-The fork is upstream v0.5.6 plus a port to `tract` 0.23.9 and `ndarray` 0.17. Upstream has been dormant since 2024 and its `tract` 0.19 is a legacy line (see [sonos/tract#2152](https://github.com/sonos/tract/issues/2152)). The model file is the same as upstream, so its URL and checksum are unchanged.
+The fork is upstream v0.5.6 plus a port to `tract` 0.23.11 and `ndarray` 0.17. The Silero voice detector uses the same tract version. DeepFilterNet has not released since v0.5.6, and that release uses the legacy `tract` 0.19 line. [sonos/tract#2152](https://github.com/sonos/tract/issues/2152)
 
 Measured on a Ryzen 9 9950X:
 
