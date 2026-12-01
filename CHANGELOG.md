@@ -4,6 +4,8 @@ All notable changes to Voice Strip are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.7.7] - 2026-12-01
+
 ### Changed
 
 - Noise removal and voice detection use tract 0.23.11.
@@ -215,7 +217,8 @@ All notable changes to Voice Strip are documented here. The format follows [Keep
 - Noise removal model download that asks for consent first and checks the SHA-256.
 - Linux x86_64 release binary.
 
-[Unreleased]: https://github.com/paolomainardi/voice-strip/compare/v0.7.6...HEAD
+[Unreleased]: https://github.com/paolomainardi/voice-strip/compare/v0.7.7...HEAD
+[0.7.7]: https://github.com/paolomainardi/voice-strip/compare/v0.7.6...v0.7.7
 [0.7.6]: https://github.com/paolomainardi/voice-strip/compare/v0.7.5...v0.7.6
 [0.7.5]: https://github.com/paolomainardi/voice-strip/compare/v0.7.4...v0.7.5
 [0.7.4]: https://github.com/paolomainardi/voice-strip/compare/v0.7.3...v0.7.4
