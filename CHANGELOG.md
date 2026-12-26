@@ -4,6 +4,10 @@ All notable changes to Voice Strip are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+### Added
+
+- Release files carry a proof of where they were built, which `gh attestation verify` checks.
+
 ## [0.7.7] - 2026-12-01
 
 ### Changed

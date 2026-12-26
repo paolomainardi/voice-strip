@@ -176,6 +176,12 @@ tar -xzf voice-strip-v0.7.7-linux-x86_64.tar.gz
 ./voice-strip-v0.7.7-linux-x86_64/voice-strip
 ```
 
+Releases after 0.7.7 also carry a proof of where they were built, which the [GitHub CLI](https://cli.github.com) checks:
+
+```bash
+gh attestation verify voice-strip-*.tar.gz --repo paolomainardi/voice-strip
+```
+
 Select **Voice Strip Microphone** as the microphone in your call or recording app. Copy `voice-strip` anywhere on your `PATH` to use `voice-strip ctl` and `voice-strip --background`.
 
 The archive also contains `share/` with the launcher, icons and licences for packagers.
