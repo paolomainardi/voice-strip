@@ -180,6 +180,12 @@ Select **Voice Strip Microphone** as the microphone in your call or recording ap
 
 The archive also contains `share/` with the launcher, icons and licences for packagers.
 
+Releases after 0.7.7 also carry a proof of where they were built, which the [GitHub CLI](https://cli.github.com) checks:
+
+```bash
+gh attestation verify voice-strip-*.tar.gz --repo paolomainardi/voice-strip
+```
+
 **Desktop entry.** Run `voice-strip app install`, or `./voice-strip app install` from the extracted release directory, to install the launcher and icons. Everything is embedded in the binary. `voice-strip app status` shows the launcher's target and reports stale entries; `voice-strip app uninstall` removes the launcher and icons.
 
 ## Install on macOS from source
