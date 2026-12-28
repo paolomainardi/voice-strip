@@ -34,7 +34,7 @@ vdev-macos-driver.workspace = true
 objc2 = "0.6.5"
 objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSEvent", "NSResponder", "NSScreen"] }
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSDate", "NSGeometry", "NSObjCRuntime", "NSRunLoop", "NSString"] }
-tray-icon = { version = "0.26.1", default-features = false }
+tray-icon = { version = "0.29.0", default-features = false }
 
 [lints]
 workspace = true
