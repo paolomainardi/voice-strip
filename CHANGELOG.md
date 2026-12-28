@@ -8,6 +8,10 @@ All notable changes to Voice Strip are documented here. The format follows [Keep
 
 - Release files carry a proof of where they were built, which `gh attestation verify` checks.
 
+### Changed
+
+- The interface uses egui 0.38, and the macOS menu bar icon uses tray-icon 0.29.
+
 ## [0.7.7] - 2026-12-01
 
 ### Changed
