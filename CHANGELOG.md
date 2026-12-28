@@ -11,6 +11,7 @@ All notable changes to Voice Strip are documented here. The format follows [Keep
 ### Changed
 
 - The interface uses egui 0.38, and the macOS menu bar icon uses tray-icon 0.29.
+- Noise removal and voice detection use tract 0.23.12.
 
 ## [0.7.7] - 2026-12-01
 

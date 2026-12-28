@@ -8,8 +8,8 @@ publish.workspace = true
 [dependencies]
 dsp.workspace = true
 rtrb.workspace = true
-# DeepFilterNet v0.5.6 fork with tract 0.23.11. See `model.rs` for the model download.
-deep_filter = { git = "https://github.com/paolomainardi/DeepFilterNet", rev = "1763e0d909280e041a86d1ac8986b6d3e99aa8b1", default-features = false, features = ["tract"] }
+# DeepFilterNet v0.5.6 fork with tract 0.23.12. See `model.rs` for the model download.
+deep_filter = { git = "https://github.com/paolomainardi/DeepFilterNet", rev = "b237c03f47d8d1e07dffbe2c32d564c5ed3b3a34", default-features = false, features = ["tract"] }
 ndarray = "0.17"
 sha2 = "0.11.0"
 
