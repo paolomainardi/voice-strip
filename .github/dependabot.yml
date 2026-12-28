@@ -11,6 +11,9 @@ updates:
       # Updated by hand with the DeepFilterNet fork, see docs/denoise.md.
       - dependency-name: "tract-*"
       - dependency-name: deep_filter
+      # Must match the wgpu version egui-wgpu uses.
+      - dependency-name: wgpu
+        update-types: ["version-update:semver-major"]
     groups:
       egui:
         patterns: ["egui*", "eframe", "epaint*", "wgpu*", "winit"]
