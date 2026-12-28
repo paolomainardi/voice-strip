@@ -119,6 +119,7 @@ curl -s "https://crates.io/api/v1/crates/<crate>" | jq '{max_stable: .crate.max_
 3. **Use the newest stable major version** compatible with the project toolchain.
 
 4. **Avoid releases published within the last 5 days** to reduce supply chain attack risk.
+   Dependabot (`.github/dependabot.yml`) opens weekly pull requests for crates and GitHub Actions with the same 5-day cooldown. It skips tract and `deep_filter`, which change together through the fork.
 
 5. **Always regenerate the lockfile** after changing dependency manifests.
 
