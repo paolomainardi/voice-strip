@@ -154,6 +154,7 @@ struct Shot {
     out: PathBuf,
     frames: u32,
     requested: bool,
+    image: std::sync::Arc<std::sync::Mutex<Option<std::sync::Arc<egui::ColorImage>>>>,
 }
 
 #[cfg(target_os = "linux")]
@@ -467,7 +468,7 @@ impl VoiceStrip {
             ),
         };
         let mut pick: Option<Option<usize>> = None;
-        let resp = egui::Area::new(egui::Id::new("device-menu"))
+        let resp = egui::Area::new(egui::Id::unique("device-menu"))
             .fixed_pos(pos + egui::vec2(0.0, 4.0))
             .order(egui::Order::Foreground)
             .show(ctx, |ui| {
@@ -532,7 +533,7 @@ impl VoiceStrip {
         }
         let state = self.controller.state().clone();
         if let Some(text) = self.view().tooltip(pt, &state) {
-            egui::Area::new(egui::Id::new("tip"))
+            egui::Area::new(egui::Id::unique("tip"))
                 .fixed_pos(egui::pos2(
                     pt.x * self.scale + 12.0,
                     pt.y * self.scale + 18.0,
@@ -713,12 +714,7 @@ impl VoiceStrip {
         let Some(shot) = &mut self.shot else {
             return;
         };
-        let image = ctx.input(|i| {
-            i.events.iter().find_map(|e| match e {
-                egui::Event::Screenshot { image, .. } => Some(image.clone()),
-                _ => None,
-            })
-        });
+        let image = shot.image.lock().unwrap().take();
         if let Some(image) = image {
             if let Err(e) = save_png(&shot.out, &image) {
                 eprintln!("voice-strip: screenshot failed: {e}");
@@ -730,7 +726,8 @@ impl VoiceStrip {
         // A few frames for the window to reach its size before capturing.
         if shot.frames == 8 && !shot.requested {
             shot.requested = true;
-            ctx.send_viewport_cmd(ViewportCommand::Screenshot(egui::UserData::default()));
+            let slot = shot.image.clone();
+            ctx.request_screenshot(move |image| *slot.lock().unwrap() = Some(image));
         }
     }
 }
@@ -739,14 +736,14 @@ fn save_png(path: &std::path::Path, image: &egui::ColorImage) -> Result<(), Stri
     let file = std::fs::File::create(path).map_err(|e| e.to_string())?;
     let mut enc = png::Encoder::new(
         std::io::BufWriter::new(file),
-        image.size[0] as u32,
-        image.size[1] as u32,
+        image.resolution()[0] as u32,
+        image.resolution()[1] as u32,
     );
     enc.set_color(png::ColorType::Rgba);
     enc.set_depth(png::BitDepth::Eight);
     let mut w = enc.write_header().map_err(|e| e.to_string())?;
     let bytes: Vec<u8> = image
-        .pixels
+        .pixels()
         .iter()
         .flat_map(|p| p.to_srgba_unmultiplied())
         .collect();
@@ -1000,6 +997,7 @@ fn main() -> eframe::Result<()> {
             out: out.clone(),
             frames: 0,
             requested: false,
+            image: Default::default(),
         });
     } else {
         let r = backend
@@ -1284,14 +1282,18 @@ impl StaticLayer {
             .partition(|(_, s)| matches!(s, egui::Shape::Text(_)));
         let shapes = shapes
             .into_iter()
-            .map(|(clip_rect, shape)| egui::epaint::ClippedShape { clip_rect, shape })
+            .map(|(clip_rect, shape)| egui::epaint::ClippedShape {
+                clip_rect,
+                shape,
+                transform_after_tessellation: egui::emath::TSTransform::IDENTITY,
+            })
             .collect();
         let meshes = ctx
             .tessellate(shapes, ctx.pixels_per_point())
             .into_iter()
             .filter_map(|p| match p.primitive {
                 egui::epaint::Primitive::Mesh(m) => Some((p.clip_rect, std::sync::Arc::new(m))),
-                egui::epaint::Primitive::Callback(_) => None,
+                egui::epaint::Primitive::Callback(_) | egui::epaint::Primitive::Clear(_) => None,
             })
             .collect();
         Self { key, meshes, text }

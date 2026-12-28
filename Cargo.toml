@@ -26,7 +26,7 @@ ui-kit = { path = "crates/ui-kit" }
 vdev-linux = { path = "crates/vdev-linux" }
 vdev-macos = { path = "crates/vdev-macos" }
 vdev-macos-driver = { path = "crates/vdev-macos-driver" }
-rtrb = "0.3"
+rtrb = "0.4"
 denoise-neural = { path = "crates/denoise-neural" }
 vad = { path = "crates/vad" }
 
